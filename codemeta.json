@@ -374,7 +374,7 @@
     },
     "SystemRequirements": null
   },
-  "keywords": ["developer-tools", "experimental", "github-actions", "r", "r-package", "rstats"],
+  "keywords": ["developer-tools", "github-actions", "r", "r-package", "rstats"],
   "fileSize": "398.871KB",
   "citation": [
     {

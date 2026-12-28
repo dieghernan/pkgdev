@@ -36,7 +36,6 @@ contact:
   orcid: https://orcid.org/0000-0001-8457-4658
 keywords:
 - developer-tools
-- experimental
 - github-actions
 - r
 - r-package
