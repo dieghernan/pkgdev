@@ -176,6 +176,9 @@ ggplot(dwn_w, aes(x = m)) +
 
 ### Download data
 
+The “last day” column shows downloads for the day before the latest date in the
+data.
+
 ```{r}
 #| label: datos
 #| echo: false
@@ -223,7 +226,7 @@ end <- fechas |>
 
 names(end) <- c(
   "package",
-  "on CRAN", "Latest CRAN Version",
+  "First CRAN release date", "Latest CRAN release date",
   "daily avg.", "last day",
   "last week", "last month", "last year"
 )
@@ -327,7 +330,7 @@ res_all <- bind_rows(res) |>
   arrange(desc(mdown))
 
 names(res_all) <- c(
-  "package", "Latest version", "CRAN version",
+  "package", "Latest version", "Publication date",
   "Package size", "Downloads (last month)"
 )
 

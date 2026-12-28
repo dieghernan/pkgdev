@@ -31,8 +31,9 @@ See \strong{Details}.}
 workflow to \verb{<pkg>/.github/workflows}.
 }
 \description{
-The GitHub Actions workflow documents your package (see \code{\link[=update_docs]{update_docs()}}),
-checks it and deploys its \CRANpkg{pkgdown} site to the \code{gh-pages} branch.
+By default, this function replaces any existing \code{update-docs.yaml} workflow.
+The workflow runs \code{\link[=update_docs]{update_docs()}}, commits and pushes changes, runs
+\verb{R CMD check} and deploys the \CRANpkg{pkgdown} site to \code{gh-pages}.
 }
 \details{
 Check \url{https://github.com/actions/runner-images} to see the available
@@ -45,7 +46,7 @@ gha_update_docs(platform = "ubuntu", version = "20.04")
 }
 }
 \seealso{
-\code{\link[=update_docs]{update_docs()}} documents and checks your package.
+\code{\link[=update_docs]{update_docs()}} regenerates documentation and checks Rd files.
 
 GitHub Actions workflow helpers:
 \code{\link[=gha_check_full]{gha_check_full()}},

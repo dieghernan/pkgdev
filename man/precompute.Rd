@@ -25,14 +25,15 @@ precompute_vignette_all(dir = "vignettes", pkg = ".", ...)
 
 \item{pkg}{Path to the package root directory.}
 
-\item{figure_ext}{File extension for figures plotted in the vignette.
-See \strong{Details}.}
+\item{figure_ext}{Regular expression used to select files to move. The
+default \code{".png"} matches any character followed by \code{png} anywhere in a
+file name. See \strong{Details}.}
 
 \item{create_r_file}{Whether to create an additional \R script with the code
 from the vignette.}
 
-\item{dir}{Path to the directory where the \code{.Rmd.orig} and \code{.qmd.orig} files
-are stored.}
+\item{dir}{Directory to search for source file names, relative to \code{pkg}.
+The files are read from \verb{vignettes/}. See \strong{Details}.}
 
 \item{...}{Additional arguments passed to \code{\link[=precompute_vignette]{precompute_vignette()}}.}
 }
@@ -44,13 +45,17 @@ Precompute vignettes following the CRAN approach described at
 \url{https://ropensci.org/blog/2019/12/08/precompute-vignettes/}.
 }
 \details{
-This function reads vignette source files from the package's \code{vignettes}
-directory and moves plots from the package root to that directory.
-
-\code{\link[=precompute_vignette]{precompute_vignette()}} processes the files named in \code{source}.
-\code{\link[=precompute_vignette_all]{precompute_vignette_all()}} finds and processes every \code{.Rmd.orig} and
-\code{.qmd.orig} file in \code{dir}.
+\code{\link[=precompute_vignette]{precompute_vignette()}} reads the files named in \code{source} from the package's
+\verb{vignettes/} directory. \code{\link[=precompute_vignette_all]{precompute_vignette_all()}} searches \code{dir} for
+\code{.Rmd.orig} and \code{.qmd.orig} files, then reads the matching names from
+\verb{vignettes/} even when \code{dir} points elsewhere.
 \subsection{Important}{
+
+Run these functions from the package root. They match file names in the
+package root against \code{figure_ext}, then copy all matches from the working
+directory to \verb{vignettes/}, overwriting existing files. They attempt to
+remove the originals even if copying fails. Cleanup also deletes
+\verb{_quarto.yml} and \verb{_quarto.yaml} from \verb{vignettes/}.
 
 In your \code{.Rmd.orig} or \code{.qmd.orig} file, set the following chunk option when
 producing plots:

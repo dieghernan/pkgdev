@@ -44,6 +44,11 @@ install.packages("pkgdev", repos = c(
 
 ## Example
 
+Run `gha_update_docs()` from the package root to create or replace
+`.github/workflows/update-docs.yaml`. When the workflow runs, it updates
+the documentation, commits and pushes changes, checks the package and
+deploys the **pkgdown** site.
+
 ``` r
 library(pkgdev)
 

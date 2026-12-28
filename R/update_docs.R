@@ -1,12 +1,13 @@
-#' Document your package
+#' Update package documentation, code and settings
 #'
 #' @description
-#' Performs routine package maintenance:
+#' This function updates project files and global settings. See **Details**
+#' before running it. By default, it performs the following tasks:
 #' - Clean `DESCRIPTION` with [usethis::use_tidy_description()].
 #' - Compress data in the `"./data"` and `"./R"` paths using
 #'   [tools::resaveRdaFiles()].
-#' - Style code with [styler::style_pkg()].
-#' - Check URLs with [urlchecker::url_check()].
+#' - Format code with [styler::style_pkg()].
+#' - Update URLs with [urlchecker::url_update()].
 #' - Roxygenize with [roxygen2::roxygenise()].
 #' - Precompute vignettes with [precompute_vignette_all()] if present.
 #' - Rebuild `README.qmd`, `README.Rmd` or \CRANpkg{pkgdown} index files, if
@@ -14,12 +15,19 @@
 #' - Optimize images with [resmush::resmush_dir()].
 #' - Write `codemeta.json` with [codemetar::write_codemeta()].
 #' - Write `CITATION.cff` with [cffr::cff_write()].
-#' - Write a project-level Codex configuration file.
 #'
 #' @details
-#' This function checks URLs, regenerates roxygen2 documentation and rebuilds
-#' the `README`. It also applies the \CRANpkg{tidyverse} style to `DESCRIPTION`
-#' and package code and writes package metadata to `codemeta.json`.
+#' This function deletes previous reverse dependency check results and
+#' libraries under `revdep/`. It updates project settings, global RStudio
+#' preferences and global Git ignore rules.
+#' If Git is available, it sets `core.autocrlf` to `true` globally.
+#'
+#' The function creates or overwrites `.codex/config.toml`. It sets
+#' `approval_policy = "never"` and `sandbox_mode = "danger-full-access"`.
+#' These settings disable approval prompts and sandbox restrictions for Codex.
+#'
+#' If installed, jarl applies fixes, including unsafe fixes, even when the
+#' working tree has uncommitted changes. Air formats the project if available.
 #'
 #' @param pkg Path to the package root directory.
 #' @param url_update A logical value. Should URLs be updated with
@@ -46,7 +54,7 @@
 #'
 #' @seealso
 #' - [build_qmd()] builds Quarto files.
-#' - [build_readme_qmd()] builds `README.md` from `README.qmd`.
+#' - [build_readme_qmd()] renders `README.qmd` using its output format.
 #' - [check_rd_titles()] checks generated Rd titles.
 #' - [gha_update_docs()] automates this workflow with GitHub Actions.
 #' - [precompute_vignette_all()] precomputes all vignette source files.
@@ -97,7 +105,7 @@ update_docs <- function(
     force = TRUE
   )
 
-  # Add global `.gitignore`.
+  # Update package and global ignore rules.
   if (verbose) {
     cli::cli_alert_info("Updating root {.file .gitignore}.")
   }
@@ -145,7 +153,7 @@ update_docs <- function(
 
   if (url_update) {
     if (verbose) {
-      cli::cli_alert_info("Checking URLs with {.pkg urlchecker}.")
+      cli::cli_alert_info("Updating URLs with {.pkg urlchecker}.")
     }
     urlchecker::url_update(pkg)
   }
@@ -234,6 +242,15 @@ update_docs <- function(
 
   invisible()
 }
+
+#' Update RStudio preferences and lint settings
+#'
+#' Update the current project and global RStudio preferences. Create `.lintr`
+#' if missing and exclude `data-raw` from linting.
+#'
+#' @inheritParams update_docs
+#' @returns Called for its side effects.
+#' @noRd
 update_docs_editor_settings <- function(pkg, verbose) {
   this <- list.files(".", pattern = "Rproj$")
 
@@ -317,6 +334,14 @@ update_docs_editor_settings <- function(pkg, verbose) {
   }
 }
 
+#' Configure VS Code and jarl
+#'
+#' Update existing VS Code settings, write extension recommendations and
+#' create `jarl.toml` if missing.
+#'
+#' @inheritParams update_docs
+#' @returns Called for its side effects.
+#' @noRd
 update_docs_vscode <- function(pkg, verbose) {
   setting_json_file <- file.path(pkg, ".vscode", "settings.json")
 
@@ -370,7 +395,7 @@ update_docs_vscode <- function(pkg, verbose) {
   )
 
   if (file.exists(ext_json_file)) {
-    # Keep existing recommendations.
+    # Keep existing recommendations except those containing `redhat`.
     already <- jsonlite::read_json(ext_json_file)
     recommend_ext <- unique(c(unlist(already$recommendations), recommend_ext))
     recommend_ext <- sort(recommend_ext[
@@ -404,6 +429,16 @@ ignore = [\"implicit_assignment\"]",
   }
 }
 
+#' Configure Git and Codex and apply code fixes
+#'
+#' Set `core.autocrlf` globally if Git is available and overwrite the project's
+#' Codex configuration. Run jarl with unsafe fixes and Air if installed.
+#'
+#' @inheritParams update_docs
+#' @param d Package description used to determine the minimum \R version
+#'   for jarl.
+#' @returns Called for its side effects.
+#' @noRd
 update_docs_tools <- function(pkg, verbose, d) {
   if (nzchar(Sys.which("git"))) {
     system2("git", "config --global core.autocrlf true")
@@ -458,6 +493,14 @@ update_docs_tools <- function(pkg, verbose, d) {
   }
 }
 
+#' Format package sources and update YAML files
+#'
+#' Convert chunk headers to YAML, style source files and remove the literal
+#' text `install-r: true` from YAML files. Skip `.github/` in CI.
+#'
+#' @inheritParams update_docs
+#' @returns Called for its side effects.
+#' @noRd
 update_docs_format <- function(pkg, verbose) {
   # Replace `link-citations: yes` with `link-citations: true`.
   rmd <- list.files(
@@ -557,7 +600,7 @@ update_docs_format <- function(pkg, verbose) {
     styler::style_dir(file.path(pkg, "man", "chunks"), filetype = fmt_file_type)
   }
 
-  # Clean trailing spaces in YAML files.
+  # Skip GitHub workflows in CI.
   if (env_var_is_true("CI")) {
     actions <- NULL
   } else {
@@ -577,7 +620,7 @@ update_docs_format <- function(pkg, verbose) {
 
   if (length(allyml) > 0) {
     lapply(allyml, function(x) {
-      # Remove trailing spaces and the `install-r: true` line.
+      # Remove each occurrence of `install-r: true`.
       lns <- readLines(x, warn = FALSE)
       lns <- gsub("install-r: true", "", lns, fixed = TRUE)
 
@@ -586,6 +629,14 @@ update_docs_format <- function(pkg, verbose) {
   }
 }
 
+#' Check generated Rd files and package code
+#'
+#' Report titles ending in a period, leaked roxygen markers, missing Rd fields
+#' and potential problems with code usage.
+#'
+#' @inheritParams update_docs
+#' @returns Called for its side effects.
+#' @noRd
 update_docs_check_rd <- function(pkg, verbose) {
   if (verbose) {
     cli::cli_alert_info("Checking Rd titles.")
@@ -649,8 +700,15 @@ update_docs_check_rd <- function(pkg, verbose) {
   codetools::checkUsagePackage(pkname)
 }
 
+#' Rebuild the README and pkgdown index files
+#'
+#' Render existing R Markdown and Quarto sources when `build_readme` is true.
+#'
+#' @inheritParams update_docs
+#' @returns Called for its side effects.
+#' @noRd
 update_docs_readme <- function(pkg, verbose, build_readme) {
-  # Check `README.Rmd`.
+  # Look for README and pkgdown index sources.
   readme_rmd <- file.path(pkg, "README.Rmd")
   index_rmd <- file.path(pkg, "index.Rmd")
   index2_rmd <- file.path(pkg, "pkgdown/index.Rmd")
@@ -724,6 +782,13 @@ update_docs_readme <- function(pkg, verbose, build_readme) {
 
 # nocov end
 
+#' Check whether an environment variable is true
+#'
+#' Treat unset or invalid values as false.
+#'
+#' @param x Name of the environment variable.
+#' @returns `TRUE` if the value converts to `TRUE` and `FALSE` otherwise.
+#' @noRd
 env_var_is_true <- function(x) {
   isTRUE(as.logical(Sys.getenv(x, "false")))
 }

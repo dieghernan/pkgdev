@@ -11,7 +11,8 @@ build_qmd(files, path = ".", ..., quiet = TRUE)
 build_readme_qmd(path = ".", quiet = TRUE, ...)
 }
 \arguments{
-\item{files}{Quarto files to be rendered.}
+\item{files}{Absolute paths to Quarto files or paths relative to the
+working directory.}
 
 \item{path}{Path to the top-level directory of the source package.}
 
@@ -21,14 +22,15 @@ build_readme_qmd(path = ".", quiet = TRUE, ...)
 if you need to debug.}
 }
 \value{
-A \link[base:logical]{logical} value, \code{TRUE}, invisibly, after rendering
-the Quarto files.
+The \link[base:logical]{logical} value \code{TRUE}, invisibly, after
+rendering the Quarto files.
 }
 \description{
 \code{\link[=build_qmd]{build_qmd()}} is a wrapper around \code{\link[quarto:quarto_render]{quarto::quarto_render()}} that first
 installs a temporary copy of the package, then renders each Quarto file in a
-clean \R session. \code{\link[=build_readme_qmd]{build_readme_qmd()}} locates your \code{README.qmd} and builds
-it into \code{README.md}.
+clean \R session. \code{\link[=build_readme_qmd]{build_readme_qmd()}} renders \code{README.qmd} from the package
+root or \verb{inst/}. Set \code{format: gfm} in the YAML header to generate
+\code{README.md}.
 }
 \seealso{
 \itemize{

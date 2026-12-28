@@ -3,7 +3,7 @@
 \encoding{UTF-8}
 \name{add_global_gitgnore}
 \alias{add_global_gitgnore}
-\title{Add a global \code{.gitignore} file to a package}
+\title{Update package and global Git ignore rules}
 \usage{
 add_global_gitgnore(pkg = ".")
 }
@@ -11,11 +11,11 @@ add_global_gitgnore(pkg = ".")
 \item{pkg}{Path to the package root directory.}
 }
 \value{
-\code{\link[base:NULL]{NULL}}, invisibly, after updating \code{.gitignore} files.
+\code{\link[base:NULL]{NULL}}, invisibly, after updating the ignore rules.
 }
 \description{
-Adds a global \code{.gitignore} file to the package. The file is based on the
-default \code{.gitignore} provided by GitHub.
+Updates the package's \code{.gitignore} and \code{.Rbuildignore} files and adds
+global Git ignore rules with \code{\link[usethis:git_vaccinate]{usethis::git_vaccinate()}}.
 }
 \examples{
 \dontrun{

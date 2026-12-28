@@ -12,7 +12,7 @@ directly in the **GitHub** web interface, as long as you make the changes in the
 *source* file. This generally means editing [**roxygen2**
 comments](https://roxygen2.r-lib.org/articles/roxygen2.html) in an `.R` file,
 not an `.Rd` file. You can find the `.R` file that generates the `.Rd` file by
-reading the comment in the first line.
+reading the “Please edit documentation in” comment on the second line.
 
 ## Bigger changes
 
@@ -37,8 +37,9 @@ issue](https://code-review.tidyverse.org/issues/) for more advice.
   `usethis::pr_push()` and following the prompts in your browser. The PR title
   should briefly describe the change. The PR body should contain
   `Fixes #issue-number`.
-- For user-facing changes, add a bullet to the top of `NEWS.md`, just below the
-  first heading. Follow the style at <https://style.tidyverse.org/news.html>.
+- Add user-facing changes to the development section of `NEWS.md`. List general
+  changes first, then sort the remaining entries by function name. Follow the
+  style at <https://style.tidyverse.org/news.html>.
 
 ### Code style
 

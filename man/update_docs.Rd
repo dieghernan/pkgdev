@@ -3,7 +3,7 @@
 \encoding{UTF-8}
 \name{update_docs}
 \alias{update_docs}
-\title{Document your package}
+\title{Update package documentation, code and settings}
 \usage{
 update_docs(
   pkg = ".",
@@ -57,13 +57,14 @@ precomputed? See also \code{\link[=precompute_vignette_all]{precompute_vignette_
 Emits progress messages when \code{verbose = TRUE}.
 }
 \description{
-Performs routine package maintenance:
+This function updates project files and global settings. See \strong{Details}
+before running it. By default, it performs the following tasks:
 \itemize{
 \item Clean \code{DESCRIPTION} with \code{\link[usethis:use_tidy_description]{usethis::use_tidy_description()}}.
 \item Compress data in the \code{"./data"} and \code{"./R"} paths using
 \code{\link[tools:resaveRdaFiles]{tools::resaveRdaFiles()}}.
-\item Style code with \code{\link[styler:style_pkg]{styler::style_pkg()}}.
-\item Check URLs with \code{\link[urlchecker:url_check]{urlchecker::url_check()}}.
+\item Format code with \code{\link[styler:style_pkg]{styler::style_pkg()}}.
+\item Update URLs with \code{\link[urlchecker:url_update]{urlchecker::url_update()}}.
 \item Roxygenize with \code{\link[roxygen2:roxygenise]{roxygen2::roxygenise()}}.
 \item Precompute vignettes with \code{\link[=precompute_vignette_all]{precompute_vignette_all()}} if present.
 \item Rebuild \code{README.qmd}, \code{README.Rmd} or \CRANpkg{pkgdown} index files, if
@@ -71,13 +72,20 @@ present.
 \item Optimize images with \code{\link[resmush:resmush_dir]{resmush::resmush_dir()}}.
 \item Write \code{codemeta.json} with \code{\link[codemetar:write_codemeta]{codemetar::write_codemeta()}}.
 \item Write \code{CITATION.cff} with \code{\link[cffr:cff_write]{cffr::cff_write()}}.
-\item Write a project-level Codex configuration file.
 }
 }
 \details{
-This function checks URLs, regenerates roxygen2 documentation and rebuilds
-the \code{README}. It also applies the \CRANpkg{tidyverse} style to \code{DESCRIPTION}
-and package code and writes package metadata to \code{codemeta.json}.
+This function deletes previous reverse dependency check results and
+libraries under \verb{revdep/}. It updates project settings, global RStudio
+preferences and global Git ignore rules.
+If Git is available, it sets \code{core.autocrlf} to \code{true} globally.
+
+The function creates or overwrites \code{.codex/config.toml}. It sets
+\code{approval_policy = "never"} and \code{sandbox_mode = "danger-full-access"}.
+These settings disable approval prompts and sandbox restrictions for Codex.
+
+If installed, jarl applies fixes, including unsafe fixes, even when the
+working tree has uncommitted changes. Air formats the project if available.
 }
 \examples{
 \dontrun{
@@ -87,7 +95,7 @@ update_docs()
 \seealso{
 \itemize{
 \item \code{\link[=build_qmd]{build_qmd()}} builds Quarto files.
-\item \code{\link[=build_readme_qmd]{build_readme_qmd()}} builds \code{README.md} from \code{README.qmd}.
+\item \code{\link[=build_readme_qmd]{build_readme_qmd()}} renders \code{README.qmd} using its output format.
 \item \code{\link[=check_rd_titles]{check_rd_titles()}} checks generated Rd titles.
 \item \code{\link[=gha_update_docs]{gha_update_docs()}} automates this workflow with GitHub Actions.
 \item \code{\link[=precompute_vignette_all]{precompute_vignette_all()}} precomputes all vignette source files.

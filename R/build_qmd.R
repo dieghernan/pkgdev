@@ -3,16 +3,18 @@
 #' @description
 #' [build_qmd()] is a wrapper around [quarto::quarto_render()] that first
 #' installs a temporary copy of the package, then renders each Quarto file in a
-#' clean \R session. [build_readme_qmd()] locates your `README.qmd` and builds
-#' it into `README.md`.
+#' clean \R session. [build_readme_qmd()] renders `README.qmd` from the package
+#' root or `inst/`. Set `format: gfm` in the YAML header to generate
+#' `README.md`.
 #'
-#' @param files Quarto files to be rendered.
+#' @param files Absolute paths to Quarto files or paths relative to the
+#'   working directory.
 #' @param ... Additional arguments passed to [quarto::quarto_render()].
 #' @inheritParams devtools::build_readme
 #' @inheritParams quarto::quarto_render
 #'
-#' @returns A [logical][base::logical] value, `TRUE`, invisibly, after rendering
-#'   the Quarto files.
+#' @returns The [logical][base::logical] value `TRUE`, invisibly, after
+#'   rendering the Quarto files.
 #'
 #' @seealso
 #' - [update_docs()] runs the broader package maintenance workflow.
@@ -114,18 +116,38 @@ build_readme_qmd <- function(path = ".", quiet = TRUE, ...) {
   build_qmd(files = readme_path, path = path, ..., quiet = quiet)
 }
 
+#' Read package metadata for rendering
+#'
+#' @param ... Arguments passed to [devtools::as.package()].
+#' @returns The result of [devtools::as.package()].
+#' @noRd
 build_qmd_as_package <- function(...) {
   devtools::as.package(...)
 }
 
+#' Install the package before rendering
+#'
+#' @param ... Arguments passed to [devtools::install()].
+#' @returns The result of [devtools::install()].
+#' @noRd
 build_qmd_install <- function(...) {
   devtools::install(...)
 }
 
+#' Look up the installed package version
+#'
+#' @param ... Arguments passed to [utils::packageVersion()].
+#' @returns The result of [utils::packageVersion()].
+#' @noRd
 build_qmd_package_version <- function(...) {
   packageVersion(...)
 }
 
+#' Render a Quarto source file
+#'
+#' @param ... Arguments passed to [quarto::quarto_render()].
+#' @returns The result of [quarto::quarto_render()].
+#' @noRd
 build_qmd_render <- function(...) {
   quarto::quarto_render(...)
 }

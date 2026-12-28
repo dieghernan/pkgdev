@@ -1,8 +1,9 @@
 #' Create a GitHub Actions workflow that documents and checks your package
 #'
 #' @description
-#' The GitHub Actions workflow documents your package (see [update_docs()]),
-#' checks it and deploys its \CRANpkg{pkgdown} site to the `gh-pages` branch.
+#' By default, this function replaces any existing `update-docs.yaml` workflow.
+#' The workflow runs [update_docs()], commits and pushes changes, runs
+#' `R CMD check` and deploys the \CRANpkg{pkgdown} site to `gh-pages`.
 #'
 #' @inherit gha_pkgdown_branch details
 #'
@@ -11,7 +12,7 @@
 #'
 #' @inherit gha_check_full return source
 #'
-#' @seealso [update_docs()] documents and checks your package.
+#' @seealso [update_docs()] regenerates documentation and checks Rd files.
 #'
 #' @family actions
 #'

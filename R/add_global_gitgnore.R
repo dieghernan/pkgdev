@@ -1,12 +1,12 @@
-#' Add a global `.gitignore` file to a package
+#' Update package and global Git ignore rules
 #'
 #' @description
-#' Adds a global `.gitignore` file to the package. The file is based on the
-#' default `.gitignore` provided by GitHub.
+#' Updates the package's `.gitignore` and `.Rbuildignore` files and adds
+#' global Git ignore rules with [usethis::git_vaccinate()].
 #'
 #' @inheritParams update_docs
 #'
-#' @returns [`NULL`][base::NULL], invisibly, after updating `.gitignore` files.
+#' @returns [`NULL`][base::NULL], invisibly, after updating the ignore rules.
 #'
 #' @seealso
 #' - [usethis::use_git_ignore()] adds entries to `.gitignore`.
@@ -200,18 +200,38 @@ add_global_gitgnore <- function(pkg = ".") {
   invisible()
 }
 
+#' Update Git ignore rules
+#'
+#' @param ... Arguments passed to [usethis::use_git_ignore()].
+#' @returns The result of [usethis::use_git_ignore()].
+#' @noRd
 add_global_use_git_ignore <- function(...) {
   usethis::use_git_ignore(...)
 }
 
+#' Update global Git ignore rules
+#'
+#' @param ... Arguments passed to [usethis::git_vaccinate()].
+#' @returns The result of [usethis::git_vaccinate()].
+#' @noRd
 add_global_git_vaccinate <- function(...) {
   usethis::git_vaccinate(...)
 }
 
+#' Update package build exclusions
+#'
+#' @param ... Arguments passed to [usethis::use_build_ignore()].
+#' @returns The result of [usethis::use_build_ignore()].
+#' @noRd
 add_global_use_build_ignore <- function(...) {
   usethis::use_build_ignore(...)
 }
 
+#' Read package metadata for ignore rules
+#'
+#' @param ... Arguments passed to [devtools::as.package()].
+#' @returns The result of [devtools::as.package()].
+#' @noRd
 add_global_as_package <- function(...) {
   devtools::as.package(...)
 }
