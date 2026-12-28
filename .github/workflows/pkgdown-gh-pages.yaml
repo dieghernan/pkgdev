@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   schedule:
   - cron: "00 01 * * 0,2,5"
-  workflow_run:
+  workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: [update-docs]
     types: completed
     branches: [main, master]
