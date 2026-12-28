@@ -65,7 +65,7 @@ GitHub Actions workflow helpers:
 # With Ubuntu 20.04.
 gha_pkgdown_branch(platform = "ubuntu", version = "20.04")
 #> ✔ Adding "R-version" to .github/.gitignore.
-#> Warning: cannot open file '/tmp/RtmpjgwkQu/file1a7e27320c2b/.github/.gitignore': No such file or directory
+#> Warning: cannot open file '/tmp/Rtmp0x0eQT/file1b23623c5891/.github/.gitignore': No such file or directory
 #> Error in file(path, open = file_mode, encoding = "utf-8"): cannot open the connection
 # }
 ```

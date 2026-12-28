@@ -26,7 +26,7 @@ install.packages("pkgdev", repos = c(
 ))
 ```
 
-## Example
+## Usage
 
 Run
 [`gha_update_docs()`](https://dieghernan.github.io/pkgdev/reference/gha_update_docs.md)
