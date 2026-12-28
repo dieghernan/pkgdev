@@ -375,7 +375,7 @@
     "SystemRequirements": null
   },
   "keywords": ["developer-tools", "github-actions", "r", "r-package", "rstats"],
-  "fileSize": "398.854KB",
+  "fileSize": "398.791KB",
   "citation": [
     {
       "@type": "SoftwareSourceCode",
