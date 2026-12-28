@@ -33,7 +33,9 @@ Based on <https://ropensci.org/blog/2019/12/08/precompute-vignettes/>.
 
 - figure_ext:
 
-  File extension for figures plotted in the vignette. See **Details**.
+  Regular expression used to select files to move. The default `".png"`
+  matches any character followed by `png` anywhere in a file name. See
+  **Details**.
 
 - create_r_file:
 
@@ -42,8 +44,8 @@ Based on <https://ropensci.org/blog/2019/12/08/precompute-vignettes/>.
 
 - dir:
 
-  Path to the directory where the `.Rmd.orig` and `.qmd.orig` files are
-  stored.
+  Directory to search for source file names, relative to `pkg`. The
+  files are read from `vignettes/`. See **Details**.
 
 - ...:
 
@@ -56,14 +58,18 @@ precomputing the vignettes.
 
 ## Details
 
-This function reads vignette source files from the package's `vignettes`
-directory and moves plots from the package root to that directory.
-
-`precompute_vignette()` processes the files named in `source`.
-`precompute_vignette_all()` finds and processes every `.Rmd.orig` and
-`.qmd.orig` file in `dir`.
+`precompute_vignette()` reads the files named in `source` from the
+package's `vignettes/` directory. `precompute_vignette_all()` searches
+`dir` for `.Rmd.orig` and `.qmd.orig` files, then reads the matching
+names from `vignettes/` even when `dir` points elsewhere.
 
 ### Important
+
+Run these functions from the package root. They match file names in the
+package root against `figure_ext`, then copy all matches from the
+working directory to `vignettes/`, overwriting existing files. They
+attempt to remove the originals even if copying fails. Cleanup also
+deletes `_quarto.yml` and `_quarto.yaml` from `vignettes/`.
 
 In your `.Rmd.orig` or `.qmd.orig` file, set the following chunk option
 when producing plots:

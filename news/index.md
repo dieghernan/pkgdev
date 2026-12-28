@@ -15,23 +15,24 @@
 - [`check_rd_titles()`](https://dieghernan.github.io/pkgdev/reference/check_rd_titles.md)
   checks titles in the `man` directory.
 - [`update_docs()`](https://dieghernan.github.io/pkgdev/reference/update_docs.md)
-  can remove trailing whitespace from YAML files and add a final blank
-  line.
+  removes occurrences of `install-r: true` from YAML files and skips
+  `.github/` in CI.
 - [`update_docs()`](https://dieghernan.github.io/pkgdev/reference/update_docs.md)
   can optimize images with
   [`resmush::resmush_dir()`](https://dieghernan.github.io/resmush/reference/resmush_dir.html).
 - [`update_docs()`](https://dieghernan.github.io/pkgdev/reference/update_docs.md)
   can precompute vignettes and render **Quarto** files.
 - [`update_docs()`](https://dieghernan.github.io/pkgdev/reference/update_docs.md)
-  now creates `.codex/config.toml` with the project’s **Codex** settings
+  creates or overwrites `.codex/config.toml` with
+  `approval_policy = "never"` and `sandbox_mode = "danger-full-access"`
   and excludes `.codex` from **R** builds.
 - [`update_docs()`](https://dieghernan.github.io/pkgdev/reference/update_docs.md)
-  now uses
+  creates `.lintr` with
   [`lintr::use_lintr()`](https://lintr.r-lib.org/reference/use_lintr.html)
-  and adds package-specific options.
+  and excludes `data-raw` from linting if the file is missing.
 - [`update_docs()`](https://dieghernan.github.io/pkgdev/reference/update_docs.md)
-  modifies global and project-level **RStudio** options. **Caution:**
-  this changes user settings.
+  changes global and project-level **RStudio** settings. If **Git** is
+  available, it also sets `core.autocrlf` to `true` globally.
 
 ## pkgdev 0.1.0
 

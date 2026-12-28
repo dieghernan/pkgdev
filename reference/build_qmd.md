@@ -3,8 +3,9 @@
 `build_qmd()` is a wrapper around
 [`quarto::quarto_render()`](https://quarto-dev.github.io/quarto-r/reference/quarto_render.html)
 that first installs a temporary copy of the package, then renders each
-Quarto file in a clean R session. `build_readme_qmd()` locates your
-`README.qmd` and builds it into `README.md`.
+Quarto file in a clean R session. `build_readme_qmd()` renders
+`README.qmd` from the package root or `inst/`. Set `format: gfm` in the
+YAML header to generate `README.md`.
 
 ## Usage
 
@@ -18,7 +19,8 @@ build_readme_qmd(path = ".", quiet = TRUE, ...)
 
 - files:
 
-  Quarto files to be rendered.
+  Absolute paths to Quarto files or paths relative to the working
+  directory.
 
 - path:
 
@@ -36,7 +38,7 @@ build_readme_qmd(path = ".", quiet = TRUE, ...)
 
 ## Value
 
-A [logical](https://rdrr.io/r/base/logical.html) value, `TRUE`,
+The [logical](https://rdrr.io/r/base/logical.html) value `TRUE`,
 invisibly, after rendering the Quarto files.
 
 ## See also

@@ -86,8 +86,9 @@ https://ropensci.org/blog/2019/12/08/precompute-vignettes/."><meta property="og:
 
 
 <dt id="arg-figure-ext">figure_ext<a class="anchor" aria-label="anchor" href="#arg-figure-ext"></a></dt>
-<dd><p>File extension for figures plotted in the vignette.
-See <strong>Details</strong>.</p></dd>
+<dd><p>Regular expression used to select files to move. The
+default <code>".png"</code> matches any character followed by <code>png</code> anywhere in a
+file name. See <strong>Details</strong>.</p></dd>
 
 
 <dt id="arg-create-r-file">create_r_file<a class="anchor" aria-label="anchor" href="#arg-create-r-file"></a></dt>
@@ -96,8 +97,8 @@ from the vignette.</p></dd>
 
 
 <dt id="arg-dir">dir<a class="anchor" aria-label="anchor" href="#arg-dir"></a></dt>
-<dd><p>Path to the directory where the <code>.Rmd.orig</code> and <code>.qmd.orig</code> files
-are stored.</p></dd>
+<dd><p>Directory to search for source file names, relative to <code>pkg</code>.
+The files are read from <code>vignettes/</code>. See <strong>Details</strong>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -110,14 +111,18 @@ are stored.</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>This function reads vignette source files from the package's <code>vignettes</code>
-directory and moves plots from the package root to that directory.</p>
-<p><code>precompute_vignette()</code> processes the files named in <code>source</code>.
-<code>precompute_vignette_all()</code> finds and processes every <code>.Rmd.orig</code> and
-<code>.qmd.orig</code> file in <code>dir</code>.</p><div class="section">
+    <p><code>precompute_vignette()</code> reads the files named in <code>source</code> from the package's
+<code>vignettes/</code> directory. <code>precompute_vignette_all()</code> searches <code>dir</code> for
+<code>.Rmd.orig</code> and <code>.qmd.orig</code> files, then reads the matching names from
+<code>vignettes/</code> even when <code>dir</code> points elsewhere.</p><div class="section">
 <h3 id="important">Important<a class="anchor" aria-label="anchor" href="#important"></a></h3>
 
 
+<p>Run these functions from the package root. They match file names in the
+package root against <code>figure_ext</code>, then copy all matches from the working
+directory to <code>vignettes/</code>, overwriting existing files. They attempt to
+remove the originals even if copying fails. Cleanup also deletes
+<code>_quarto.yml</code> and <code>_quarto.yaml</code> from <code>vignettes/</code>.</p>
 <p>In your <code>.Rmd.orig</code> or <code>.qmd.orig</code> file, set the following chunk option when
 producing plots:</p>
 <p></p><div class="sourceCode r"><pre><code><span><span class="fu">knitr</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/knitr/man/opts_chunk.html" class="external-link">opts_chunk</a></span><span class="op">$</span><span class="fu">set</span><span class="op">(</span></span>

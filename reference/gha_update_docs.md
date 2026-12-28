@@ -1,10 +1,11 @@
 # Create a GitHub Actions workflow that documents and checks your package
 
-The GitHub Actions workflow documents your package (see
-[`update_docs()`](https://dieghernan.github.io/pkgdev/reference/update_docs.md)),
-checks it and deploys its
-[pkgdown](https://CRAN.R-project.org/package=pkgdown) site to the
-`gh-pages` branch.
+By default, this function replaces any existing `update-docs.yaml`
+workflow. The workflow runs
+[`update_docs()`](https://dieghernan.github.io/pkgdev/reference/update_docs.md),
+commits and pushes changes, runs `R CMD check` and deploys the
+[pkgdown](https://CRAN.R-project.org/package=pkgdown) site to
+`gh-pages`.
 
 ## Usage
 
@@ -54,7 +55,7 @@ options.
 ## See also
 
 [`update_docs()`](https://dieghernan.github.io/pkgdev/reference/update_docs.md)
-documents and checks your package.
+regenerates documentation and checks Rd files.
 
 GitHub Actions workflow helpers:
 [`gha_check_full()`](https://dieghernan.github.io/pkgdev/reference/gha_check_full.md),
@@ -67,7 +68,7 @@ GitHub Actions workflow helpers:
 # With Ubuntu 20.04.
 gha_update_docs(platform = "ubuntu", version = "20.04")
 #> ✔ Adding "R-version" to .github/.gitignore.
-#> Warning: cannot open file '/tmp/RtmpLhbjQ3/file1a735b2c6ba5/.github/.gitignore': No such file or directory
+#> Warning: cannot open file '/tmp/Rtmp3coDjP/file1ab9317eb974/.github/.gitignore': No such file or directory
 #> Error in file(path, open = file_mode, encoding = "utf-8"): cannot open the connection
 # }
 ```

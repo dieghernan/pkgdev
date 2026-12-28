@@ -1,7 +1,8 @@
-# Add a global `.gitignore` file to a package
+# Update package and global Git ignore rules
 
-Adds a global `.gitignore` file to the package. The file is based on the
-default `.gitignore` provided by GitHub.
+Updates the package's `.gitignore` and `.Rbuildignore` files and adds
+global Git ignore rules with
+[`usethis::git_vaccinate()`](https://usethis.r-lib.org/reference/git_vaccinate.html).
 
 ## Usage
 
@@ -18,7 +19,7 @@ add_global_gitgnore(pkg = ".")
 ## Value
 
 [`NULL`](https://rdrr.io/r/base/NULL.html), invisibly, after updating
-`.gitignore` files.
+the ignore rules.
 
 ## See also
 
@@ -36,7 +37,7 @@ Package maintenance helpers:
 ``` r
 # \dontrun{
 add_global_gitgnore()
-#> ✔ Setting active project to "/tmp/RtmpLhbjQ3/file1a735b2c6ba5".
+#> ✔ Setting active project to "/tmp/Rtmp3coDjP/file1ab9317eb974".
 #> ✔ Configuring core.excludesFile: ~/.gitignore
 #> ✔ Creating the global (user-level) gitignore: ~/.gitignore
 #> ✔ Adding ".Rproj.user", ".Rhistory", ".RData", ".httr-oauth", ".DS_Store", and

@@ -16,12 +16,9 @@ and manage ignore files with
 [`add_global_gitgnore()`](https://dieghernan.github.io/pkgdev/reference/add_global_gitgnore.md).
 
 - [`add_global_gitgnore()`](https://dieghernan.github.io/pkgdev/reference/add_global_gitgnore.md)
-  :
-
-  Add a global `.gitignore` file to a package
-
+  : Update package and global Git ignore rules
 - [`update_docs()`](https://dieghernan.github.io/pkgdev/reference/update_docs.md)
-  : Document your package
+  : Update package documentation, code and settings
 
 ## Documentation rendering helpers
 

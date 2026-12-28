@@ -24,6 +24,9 @@ counts.](downloads_files/figure-html/unnamed-chunk-3-1.png)
 
 ### Download data
 
+The “last day” column shows downloads for the day before the latest date
+in the data.
+
 ## On Posit Package Manager
 
 Download counts for my packages on [**Posit Package

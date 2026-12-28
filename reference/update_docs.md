@@ -1,6 +1,7 @@
-# Document your package
+# Update package documentation, code and settings
 
-Performs routine package maintenance:
+This function updates project files and global settings. See **Details**
+before running it. By default, it performs the following tasks:
 
 - Clean `DESCRIPTION` with
   [`usethis::use_tidy_description()`](https://usethis.r-lib.org/reference/tidyverse.html).
@@ -8,11 +9,11 @@ Performs routine package maintenance:
 - Compress data in the `"./data"` and `"./R"` paths using
   [`tools::resaveRdaFiles()`](https://rdrr.io/r/tools/checkRdaFiles.html).
 
-- Style code with
+- Format code with
   [`styler::style_pkg()`](https://styler.r-lib.org/reference/style_pkg.html).
 
-- Check URLs with
-  [`urlchecker::url_check()`](https://urlchecker.r-lib.org/reference/url_check.html).
+- Update URLs with
+  [`urlchecker::url_update()`](https://urlchecker.r-lib.org/reference/url_update.html).
 
 - Roxygenize with
   [`roxygen2::roxygenise()`](https://roxygen2.r-lib.org/reference/roxygenize.html).
@@ -33,8 +34,6 @@ Performs routine package maintenance:
 
 - Write `CITATION.cff` with
   [`cffr::cff_write()`](https://docs.ropensci.org/cffr/reference/cff_write.html).
-
-- Write a project-level Codex configuration file.
 
 ## Usage
 
@@ -118,11 +117,19 @@ the package. Emits progress messages when `verbose = TRUE`.
 
 ## Details
 
-This function checks URLs, regenerates roxygen2 documentation and
-rebuilds the `README`. It also applies the
-[tidyverse](https://CRAN.R-project.org/package=tidyverse) style to
-`DESCRIPTION` and package code and writes package metadata to
-`codemeta.json`.
+This function deletes previous reverse dependency check results and
+libraries under `revdep/`. It updates project settings, global RStudio
+preferences and global Git ignore rules. If Git is available, it sets
+`core.autocrlf` to `true` globally.
+
+The function creates or overwrites `.codex/config.toml`. It sets
+`approval_policy = "never"` and `sandbox_mode = "danger-full-access"`.
+These settings disable approval prompts and sandbox restrictions for
+Codex.
+
+If installed, jarl applies fixes, including unsafe fixes, even when the
+working tree has uncommitted changes. Air formats the project if
+available.
 
 ## See also
 
@@ -130,7 +137,7 @@ rebuilds the `README`. It also applies the
   builds Quarto files.
 
 - [`build_readme_qmd()`](https://dieghernan.github.io/pkgdev/reference/build_qmd.md)
-  builds `README.md` from `README.qmd`.
+  renders `README.qmd` using its output format.
 
 - [`check_rd_titles()`](https://dieghernan.github.io/pkgdev/reference/check_rd_titles.md)
   checks generated Rd titles.
