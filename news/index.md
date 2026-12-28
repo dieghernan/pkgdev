@@ -2,12 +2,9 @@
 
 ## pkgdev (development version)
 
-- Added `.imgbotconfig` to `.Rbuildignore`.
-- Added configuration for the [**jarl**
-  linter](https://jarl.etiennebacher.com/).
-- Added **pkgdown** to Imports.
 - Added an **RStudio** add-in.
-- Replaced **crayon** with **cli**.
+- [`add_global_gitgnore()`](https://dieghernan.github.io/pkgdev/reference/add_global_gitgnore.md)
+  now adds `.imgbotconfig` to `.Rbuildignore`.
 - [`add_global_gitgnore()`](https://dieghernan.github.io/pkgdev/reference/add_global_gitgnore.md)
   now adds recursive `.Rbuildignore` patterns for ignored directories,
   which avoids false positives from tools that inspect source
@@ -26,6 +23,9 @@
   creates or overwrites `.codex/config.toml` with
   `approval_policy = "never"` and `sandbox_mode = "danger-full-access"`
   and excludes `.codex` from **R** builds.
+- [`update_docs()`](https://dieghernan.github.io/pkgdev/reference/update_docs.md)
+  creates `jarl.toml`, the configuration file of the [**jarl**
+  linter](https://jarl.etiennebacher.com/), if it is missing.
 - [`update_docs()`](https://dieghernan.github.io/pkgdev/reference/update_docs.md)
   creates `.lintr` with
   [`lintr::use_lintr()`](https://lintr.r-lib.org/reference/use_lintr.html)

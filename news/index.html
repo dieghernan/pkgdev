@@ -49,11 +49,9 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="pkgdev-development-version">pkgdev (development version)<a class="anchor" aria-label="anchor" href="#pkgdev-development-version"></a></h2>
-<ul><li>Added <code>.imgbotconfig</code> to <code>.Rbuildignore</code>.</li>
-<li>Added configuration for the <a href="https://jarl.etiennebacher.com/" class="external-link"><strong>jarl</strong> linter</a>.</li>
-<li>Added <strong>pkgdown</strong> to Imports.</li>
-<li>Added an <strong>RStudio</strong> add-in.</li>
-<li>Replaced <strong>crayon</strong> with <strong>cli</strong>.</li>
+<ul><li>Added an <strong>RStudio</strong> add-in.</li>
+<li>
+<code><a href="../reference/add_global_gitgnore.html">add_global_gitgnore()</a></code> now adds <code>.imgbotconfig</code> to <code>.Rbuildignore</code>.</li>
 <li>
 <code><a href="../reference/add_global_gitgnore.html">add_global_gitgnore()</a></code> now adds recursive <code>.Rbuildignore</code> patterns for ignored directories, which avoids false positives from tools that inspect source directories directly.</li>
 <li>
@@ -66,6 +64,8 @@
 <code><a href="../reference/update_docs.html">update_docs()</a></code> can precompute vignettes and render <strong>Quarto</strong> files.</li>
 <li>
 <code><a href="../reference/update_docs.html">update_docs()</a></code> creates or overwrites <code>.codex/config.toml</code> with <code>approval_policy = "never"</code> and <code>sandbox_mode = "danger-full-access"</code> and excludes <code>.codex</code> from <strong>R</strong> builds.</li>
+<li>
+<code><a href="../reference/update_docs.html">update_docs()</a></code> creates <code>jarl.toml</code>, the configuration file of the <a href="https://jarl.etiennebacher.com/" class="external-link"><strong>jarl</strong> linter</a>, if it is missing.</li>
 <li>
 <code><a href="../reference/update_docs.html">update_docs()</a></code> creates <code>.lintr</code> with <code><a href="https://lintr.r-lib.org/reference/use_lintr.html" class="external-link">lintr::use_lintr()</a></code> and excludes <code>data-raw</code> from linting if the file is missing.</li>
 <li>
