@@ -25,8 +25,8 @@
 #' @rdname build_qmd
 #' @order 1
 #'
-#' @export
 #' @encoding UTF-8
+#' @export
 build_qmd <- function(files, path = ".", ..., quiet = TRUE) {
   pkg <- build_qmd_as_package(path)
   paths <- path.expand(files)

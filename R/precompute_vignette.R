@@ -48,9 +48,8 @@
 #' @family renderers
 #'
 #' @rdname precompute
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' \dontrun{

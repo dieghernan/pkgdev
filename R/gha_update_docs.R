@@ -15,9 +15,8 @@
 #' @seealso [update_docs()] regenerates documentation and checks Rd files.
 #'
 #' @family actions
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' \dontrun{

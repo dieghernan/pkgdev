@@ -19,9 +19,8 @@
 #' @seealso [pkgdown::build_site()] builds the package website locally.
 #'
 #' @family actions
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' \dontrun{

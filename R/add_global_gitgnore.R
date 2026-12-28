@@ -13,9 +13,8 @@
 #' - [usethis::git_vaccinate()] adds global Git ignore rules.
 #'
 #' @family maintenance
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' \dontrun{

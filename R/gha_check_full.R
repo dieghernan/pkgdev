@@ -23,9 +23,8 @@
 #' @seealso [usethis::use_github_action()] creates GitHub Actions workflows.
 #'
 #' @family actions
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' \dontrun{

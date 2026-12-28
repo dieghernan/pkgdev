@@ -61,9 +61,8 @@
 #' - [devtools::build_readme()] builds `README.Rmd` files.
 #'
 #' @family maintenance
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' \dontrun{

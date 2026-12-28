@@ -13,9 +13,8 @@
 #' @seealso [update_docs()] runs this check after roxygenizing the package.
 #'
 #' @family checks
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' \dontrun{
