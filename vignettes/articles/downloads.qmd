@@ -36,7 +36,9 @@ stats <- download_prepare(
 mypaks <- sort(unique(stats$dates$package))
 dwn <- stats$daily
 fechas <- stats$dates
-report_date <- max(dwn$date) + 1
+# The latest cranlogs date can contain provisional zeros.
+report_date <- max(dwn$date)
+dwn <- filter(dwn, date < report_date)
 
 # By month.
 library(lubridate)
@@ -60,7 +62,8 @@ dwn_m$package <- factor(dwn_m$package, levels = unique(fact))
 ```
 
 Data cover 2016 through `r format(report_date - 1, "%Y-%m-%d")`.
-Active and archived packages are included. The current month may be incomplete.
+An additional day is allowed for cranlogs reporting delays.
+Active and archived packages are included. The latest month may be incomplete.
 
 `r if (length(stats$unpublished)) paste("No CRAN releases detected:", paste(stats$unpublished, collapse = ", "))`
 
@@ -145,7 +148,8 @@ ggplot(dwn_w, aes(x = m)) +
 
 ### Download data
 
-The "last day" column shows downloads for the latest complete day in the data.
+The "last day" column uses the cutoff date shown above, allowing for reporting
+delays. Genuine zero counts are retained.
 
 ```{r}
 #| label: datos
