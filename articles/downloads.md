@@ -4,6 +4,12 @@
 
 Download counts for my packages on CRAN.
 
+Data cover 2016 through 2026-12-29. Active and archived packages are
+included; the current month may be incomplete.
+
+No CRAN releases detected: CatastRoNav, gitdevr, pkgdev, rogtemplate,
+rostemplate
+
 ### Historical downloads
 
 ![Stacked bar chart of monthly CRAN downloads over time, starting in
@@ -24,10 +30,14 @@ counts.](downloads_files/figure-html/unnamed-chunk-3-1.png)
 
 ### Download data
 
-The “last day” column shows downloads for the day before the latest date
-in the data.
+The “last day” column shows downloads for the latest complete day in the
+data.
 
 ## On Posit Package Manager
 
-Download counts for my packages on [**Posit Package
+Package metadata for my packages on [**Posit Package
 Manager**](https://packagemanager.posit.co/client/#/).
+
+Posit download counts are not shown because the metadata endpoint does
+not provide a verified reporting period. The table retains metadata for
+packages currently active on CRAN.
