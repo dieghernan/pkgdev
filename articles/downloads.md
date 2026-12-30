@@ -4,9 +4,9 @@
 
 Download counts for my packages on CRAN.
 
-Data cover 2016 through 2026-12-28. An additional day is allowed for
-cranlogs reporting delays. Active and archived packages are included.
-The latest month may be incomplete.
+Downloads from the [RStudio CRAN mirror](https://cranlogs.r-pkg.org/)
+from 2016 through 2026-12-28. Only active CRAN packages are shown. The
+latest month may be incomplete.
 
 No CRAN releases detected: CatastRoNav, gitdevr, pkgdev, rogtemplate,
 rostemplate
@@ -31,14 +31,17 @@ counts.](downloads_files/figure-html/unnamed-chunk-3-1.png)
 
 ### Download data
 
-The “last day” column uses the cutoff date shown above, allowing for
-reporting delays. Genuine zero counts are retained.
+Daily averages cover the available history. The total averages the
+combined daily counts.
+
+## Archived package history
+
+There are no archived packages with download data in this inventory.
+
+Cumulative downloads of archived packages, excluded from the main
+totals.
 
 ## On Posit Package Manager
 
 Package metadata for my packages on [**Posit Package
 Manager**](https://packagemanager.posit.co/client/#/).
-
-Posit download counts are not shown because the metadata endpoint does
-not provide a verified reporting period. The table retains metadata for
-packages currently active on CRAN.

@@ -165,6 +165,84 @@ download_prepare <- function(inventory_url, scope) {
   )
 }
 
+download_report <- function(stats) {
+  active_daily <- dplyr::filter(stats$daily, package %in% stats$active)
+  if (!nrow(active_daily)) {
+    stop(
+      download_text(
+        "No download data for active CRAN packages.",
+        "No hay datos de descargas para los paquetes activos en CRAN."
+      ),
+      call. = FALSE
+    )
+  }
+  latest <- active_daily |>
+    dplyr::group_by(package) |>
+    dplyr::summarise(date = max(date), .groups = "drop")
+  # Allow one additional day for cranlogs to consolidate the common data window.
+  cutoff <- min(latest$date) - 1
+  reported <- dplyr::filter(stats$daily, date <= cutoff)
+  daily <- dplyr::filter(reported, package %in% stats$active)
+  if (!nrow(daily)) {
+    stop(
+      download_text(
+        "No download data before the reporting cutoff.",
+        "No hay datos de descargas anteriores a la fecha de corte."
+      ),
+      call. = FALSE
+    )
+  }
+  archived <- reported |>
+    dplyr::filter(!package %in% stats$active) |>
+    dplyr::group_by(package) |>
+    dplyr::summarise(downloads = sum(count), .groups = "drop") |>
+    dplyr::arrange(dplyr::desc(downloads))
+  list(
+    cutoff = cutoff,
+    daily = daily,
+    dates = dplyr::filter(stats$dates, package %in% stats$active),
+    archived = archived
+  )
+}
+
+download_package_cell <- function(package, archived = FALSE) {
+  url <- if (archived) {
+    paste0("https://cran.r-project.org/src/contrib/Archive/", package, "/")
+  } else {
+    paste0("https://CRAN.R-project.org/package=", package)
+  }
+  link <- htmltools::a(
+    href = url,
+    target = "_blank",
+    rel = "noopener",
+    package
+  )
+  status <- if (archived) {
+    htmltools::span(download_text("Archived", "Archivado"))
+  } else {
+    htmltools::a(
+      href = paste0(
+        "https://cran.r-project.org/web/checks/check_results_",
+        package,
+        ".html"
+      ),
+      target = "_blank",
+      rel = "noopener",
+      htmltools::img(
+        src = paste0("https://badges.cranchecks.info/worst/", package, ".svg"),
+        alt = download_text(
+          paste("View CRAN check results for", package),
+          paste("Consulta los checks de CRAN de", package)
+        )
+      )
+    )
+  }
+  htmltools::div(
+    htmltools::div(link, style = list(fontWeight = "bold")),
+    htmltools::div(status, style = list(fontSize = "75%"))
+  )
+}
+
 download_posit <- function(packages) {
   rows <- lapply(packages, function(pkg) {
     tryCatch(

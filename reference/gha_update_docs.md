@@ -68,7 +68,7 @@ GitHub Actions workflow helpers:
 # With Ubuntu 20.04.
 gha_update_docs(platform = "ubuntu", version = "20.04")
 #> ✔ Adding "R-version" to .github/.gitignore.
-#> Warning: cannot open file '/tmp/Rtmp7mKx2P/file1a247892cf0a/.github/.gitignore': No such file or directory
+#> Warning: cannot open file '/tmp/RtmpE2dm5s/file1cdce2fb01a/.github/.gitignore': No such file or directory
 #> Error in file(path, open = file_mode, encoding = "utf-8"): cannot open the connection
 # }
 ```
