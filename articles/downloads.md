@@ -4,8 +4,9 @@
 
 Download counts for my packages on CRAN.
 
-Data cover 2016 through 2026-12-29. Active and archived packages are
-included; the current month may be incomplete.
+Data cover 2016 through 2026-12-28. An additional day is allowed for
+cranlogs reporting delays. Active and archived packages are included.
+The latest month may be incomplete.
 
 No CRAN releases detected: CatastRoNav, gitdevr, pkgdev, rogtemplate,
 rostemplate
@@ -30,8 +31,8 @@ counts.](downloads_files/figure-html/unnamed-chunk-3-1.png)
 
 ### Download data
 
-The “last day” column shows downloads for the latest complete day in the
-data.
+The “last day” column uses the cutoff date shown above, allowing for
+reporting delays. Genuine zero counts are retained.
 
 ## On Posit Package Manager
 
