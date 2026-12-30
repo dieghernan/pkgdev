@@ -2,6 +2,8 @@
 title: "Package downloads"
 date: today
 date-format: long
+resources:
+  - _download-data.R
 knitr:
   opts_chunk:
     collapse: true
@@ -25,63 +27,23 @@ library(cranlogs)
 library(tibble)
 library(dplyr)
 library(tidyverse)
-Sys.setenv("R_CRAN_WEB" = "https://cloud.r-project.org")
-crandb <- unique(tools::CRAN_package_db()$Package)
-mypaks <- c(
-  "giscoR", "rogtemplate", "mapSpain", "tidyBdE", "climaemet", "geobounds",
-  "CatastRo", "CatastRoNav", "rostemplate", "igoR", "rstudiothemes",
-  "nominatimlite", "cffr", "pkgdev", "rasterpic", "tidyterra",
-  "gitdevr", "arcgeocoder", "resmush"
-) |> unique()
-
-# Packages on CRAN.
-mypaks <- mypaks[mypaks %in% crandb]
-
-dwn <- lapply(mypaks, cranlogs::cran_downloads, from = "2016-01-01")
-dwn <- dwn |>
-  bind_rows() |>
-  as_tibble()
-
-# First date on CRAN.
-
-first_date_on_cran <- function(pkg) {
-  all <- pkgsearch::cran_package_history(pkg)
-
-  d <- all |>
-    select(`Date/Publication`) |>
-    slice_head(n = 1) |>
-    pull() |>
-    as.Date()
-
-  lv <- all |>
-    select(`Date/Publication`) |>
-    slice_tail(n = 1) |>
-    pull() |>
-    as.Date()
-
-  df <- tibble(package = pkg, date = d, lv = lv)
-  return(df)
-}
-
-fechas <- lapply(unique(dwn$package), first_date_on_cran) |>
-  bind_rows()
-
-fechas_join <- fechas |>
-  select(package, d_cran = date)
-
-dwn <- dwn |>
-  left_join(fechas_join) |>
-  filter(date >= d_cran) |>
-  select(-d_cran) |>
-  tidyr::replace_na(list(count = 0)) |>
-  filter(date < Sys.Date())
+download_language <- "en"
+source("_download-data.R", local = TRUE)
+stats <- download_prepare(
+  "https://raw.githubusercontent.com/dieghernan/dieghernan.r-universe.dev/main/packages.json",
+  "dieghernan"
+)
+mypaks <- sort(unique(stats$dates$package))
+dwn <- stats$daily
+fechas <- stats$dates
+report_date <- max(dwn$date) + 1
 
 # By month.
 library(lubridate)
 
 
 dwn_m <- dwn |>
-  mutate(m = lubridate::ceiling_date(dwn$date, "month") - 1) |>
+  mutate(m = lubridate::floor_date(date, "month")) |>
   group_by(package, m) |>
   summarise(downloads = sum(count))
 
@@ -96,6 +58,13 @@ fact <- dwn_m |>
 
 dwn_m$package <- factor(dwn_m$package, levels = unique(fact))
 ```
+
+Data cover 2016 through `r format(report_date - 1, "%Y-%m-%d")`.
+Active and archived packages are included; the current month may be incomplete.
+
+`r if (length(stats$unpublished)) paste("No CRAN releases detected:", paste(stats$unpublished, collapse = ", "))`
+
+`r paste(download_state$notes, collapse = "; ")`
 
 ### Historical downloads
 
@@ -142,11 +111,11 @@ ggplot(dwn_m, aes(x = m)) +
 #|   so equal heights across panels can represent different download counts.
 
 # Exclude the current week.
-thisw <- lubridate::ceiling_date(Sys.Date(), "week")
+thisw <- lubridate::floor_date(report_date, "week", week_start = 1)
 
 dwn_w <- dwn |>
-  filter(date >= (Sys.Date() - years(1))) |>
-  mutate(m = lubridate::ceiling_date(date, "week")) |>
+  filter(date >= (report_date %m-% years(1))) |>
+  mutate(m = lubridate::floor_date(date, "week", week_start = 1)) |>
   filter(m < thisw) |>
   group_by(package, m) |>
   summarise(downloads = sum(count))
@@ -176,8 +145,7 @@ ggplot(dwn_w, aes(x = m)) +
 
 ### Download data
 
-The “last day” column shows downloads for the day before the latest date in the
-data.
+The "last day" column shows downloads for the latest complete day in the data.
 
 ```{r}
 #| label: datos
@@ -186,23 +154,23 @@ library(reactable)
 library(htmltools)
 
 lastyear <- dwn |>
-  filter(date >= (Sys.Date() - 365)) |>
+  filter(date >= (report_date %m-% years(1))) |>
   group_by(package) |>
   summarise(last_year = sum(count, na.rm = TRUE))
 
 
 lastmonth <- dwn |>
-  filter(date >= (Sys.Date() - months(1))) |>
+  filter(date >= (report_date %m-% months(1))) |>
   group_by(package) |>
   summarise(last_month = sum(count, na.rm = TRUE))
 
 lastweek <- dwn |>
-  filter(date >= (Sys.Date() - 7)) |>
+  filter(date >= (report_date - 7)) |>
   group_by(package) |>
   summarise(last_week = sum(count, na.rm = TRUE))
 
 last_day <- dwn |>
-  filter(date == max(dwn$date, na.rm = TRUE) - 1) |>
+  filter(date == report_date - 1) |>
   select(package, last_day = count)
 
 avg_daily <- dwn |>
@@ -226,7 +194,7 @@ end <- fechas |>
 
 names(end) <- c(
   "package",
-  "First CRAN release date", "Latest CRAN release date",
+  "First CRAN release date", "Latest CRAN release date", "CRAN status",
   "daily avg.", "last day",
   "last week", "last month", "last year"
 )
@@ -284,54 +252,20 @@ reactable(
 
 ## On Posit Package Manager
 
-Download counts for my packages on [**Posit Package
+Package metadata for my packages on [**Posit Package
 Manager**](https://packagemanager.posit.co/client/#/).
+
+Posit download counts are not shown because the metadata endpoint does not
+provide a verified reporting period. The table retains metadata for packages
+currently active on CRAN.
 
 ```{r}
 #| label: data-posit
 #| echo: false
-res <- lapply(mypaks, function(x) {
-  tmp <- tempfile(fileext = ".json")
-  api_res <- suppressWarnings(try(download.file(
-    paste0("https://packagemanager.posit.co/__api__/repos/1/packages/", x),
-    tmp,
-    mode = "wb",
-    quiet = TRUE
-  ), silent = TRUE))
-
-  if (inherits(api_res, "try-error")) {
-    return(NULL)
-  }
-
-  info <- jsonlite::read_json(tmp)
-
-  df_init <- as_tibble(
-    info[c("name", "date_publication", "package_size", "version")]
-  )
-
-
-  df_prep <- df_init |>
-    mutate(
-      date_in_cran = as.Date(date_publication),
-      psize = paste(round(package_size / (1024^2), 2), "Mb"),
-      mdown = as.integer(info$downloads)
-    ) |>
-    select(
-      package = name,
-      lvers = version,
-      date_in_cran, psize, mdown
-    )
-
-
-  df_prep
-})
-
-res_all <- bind_rows(res) |>
-  arrange(desc(mdown))
+res_all <- download_posit(stats$active)
 
 names(res_all) <- c(
-  "package", "Latest version", "Publication date",
-  "Package size", "Downloads (last month)"
+  "package", "Latest version", "Publication date", "Package size"
 )
 
 reactable(
@@ -367,8 +301,9 @@ reactable(
       align = "left",
       sticky = "left",
       rowHeader = TRUE
-    ),
-    "Downloads (last month)" = colDef(format = colFormat(separators = TRUE))
+    )
   )
 )
 ```
+
+`r paste(download_state$notes, collapse = "; ")`

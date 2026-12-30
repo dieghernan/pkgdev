@@ -2,6 +2,7 @@
 *_files
 *.html
 *.R
+!_download-data.R
 _quarto.yaml
 _quarto.yml
 *.rmarkdown

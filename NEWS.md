@@ -1,5 +1,6 @@
 # pkgdev (development version)
 
+- The downloads article now uses the package inventory, retains archived packages and reports complete-day statistics with calendar-safe date ranges. Remote data are cached with explicit fallback notices, and unverified Posit download counts are no longer displayed.
 - Added an **RStudio** add-in.
 - `add_global_gitgnore()` now adds `.imgbotconfig` to `.Rbuildignore`.
 - `add_global_gitgnore()` now adds recursive `.Rbuildignore` patterns for ignored directories, which avoids false positives from tools that inspect source directories directly.

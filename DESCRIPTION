@@ -49,7 +49,7 @@ VignetteBuilder:
 Remotes:
     quarto=github::quarto-dev/quarto-r
 Config/Needs/website: dieghernan/gitdevr, cranlogs, tidyverse, lubridate,
-    reactable, Polychrome, pkgsearch, htmltools
+    reactable, Polychrome, pkgsearch, htmltools, httr2
 Config/roxygen2/markdown: TRUE
 Config/roxygen2/version: 8.1.2
 Config/testthat/edition: 3
