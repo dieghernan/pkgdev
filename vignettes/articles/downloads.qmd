@@ -60,11 +60,11 @@ dwn_m$package <- factor(dwn_m$package, levels = unique(fact))
 ```
 
 Data cover 2016 through `r format(report_date - 1, "%Y-%m-%d")`.
-Active and archived packages are included; the current month may be incomplete.
+Active and archived packages are included. The current month may be incomplete.
 
 `r if (length(stats$unpublished)) paste("No CRAN releases detected:", paste(stats$unpublished, collapse = ", "))`
 
-`r paste(download_state$notes, collapse = "; ")`
+`r paste(download_state$notes, collapse = ". ")`
 
 ### Historical downloads
 
@@ -306,4 +306,4 @@ reactable(
 )
 ```
 
-`r paste(download_state$notes, collapse = "; ")`
+`r paste(download_state$notes, collapse = ". ")`
