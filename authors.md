@@ -11,12 +11,12 @@
 Source:
 [`inst/CITATION`](https://github.com/dieghernan/pkgdev/blob/main/inst/CITATION)
 
-Hernangómez, D (2026). pkgdev: Helpers to Develop Packages with GitHub
+Hernangómez, D (2027). pkgdev: Helpers to Develop Packages with GitHub
 Actions. https://dieghernan.github.io/pkgdev/
 
     @Manual{,
       title = {pkgdev: Helpers to Develop Packages with GitHub Actions},
       author = {Diego Hernangómez},
-      year = {2026},
+      year = {2027},
       url = {https://dieghernan.github.io/pkgdev/},
     }

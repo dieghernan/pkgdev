@@ -5,7 +5,7 @@
 Download counts for my packages on CRAN.
 
 Downloads from the [RStudio CRAN mirror](https://cranlogs.r-pkg.org/)
-from 2016 through 2026-12-28. Only active CRAN packages are shown. The
+from 2016 through 2026-12-30. Only active CRAN packages are shown. The
 latest month may be incomplete.
 
 No CRAN releases detected: CatastRoNav, gitdevr, pkgdev, rogtemplate,
